@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Beby</title>
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      background:linear-gradient(135deg,#ff758c,#ff7eb3,#fad0c4);
+      position:relative;
+    }
+
+    /* BACKGROUND LOVE */
+    .background{
+      position:absolute;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      z-index:0;
+    }
+
+    .background span{
+      position:absolute;
+      display:block;
+      color:rgba(255,255,255,0.8);
+      font-size:28px;
+      animation:animate 10s linear infinite;
+      filter:drop-shadow(0 0 10px white);
+    }
+
+    @keyframes animate{
+      0%{
+        transform:translateY(100vh) scale(0);
+        opacity:0;
+      }
+
+      30%{
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-10vh) scale(1.5);
+        opacity:0;
+      }
+    }
+
+    /* CARD */
+    .card{
+      position:relative;
+      z-index:2;
+      width:90%;
+      max-width:430px;
+      background:rgba(255,255,255,0.18);
+      backdrop-filter:blur(15px);
+      border:2px solid rgba(255,255,255,0.3);
+      border-radius:30px;
+      padding:25px;
+      text-align:center;
+
+      box-shadow:
+      0 0 20px rgba(255,255,255,0.4),
+      0 0 40px rgba(255,105,180,0.5);
+
+      animation:fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:scale(0.8);
+      }
+
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    /* FOTO */
+    .photo{
+      width:220px;
+      height:220px;
+      border-radius:50%;
+      object-fit:cover;
+      border:6px solid white;
+      box-shadow:0 0 25px rgba(255,255,255,0.8);
+      margin-bottom:20px;
+      animation:pulse 2s infinite;
+    }
+
+    @keyframes pulse{
+      0%{
+        transform:scale(1);
+      }
+
+      50%{
+        transform:scale(1.05);
+      }
+
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    /* JUDUL */
+    h1{
+      color:white;
+      font-size:34px;
+      margin-bottom:15px;
+      text-shadow:2px 2px 10px rgba(0,0,0,0.2);
+    }
+
+    /* PESAN */
+    .message{
+      color:white;
+      font-size:16px;
+      line-height:1.9;
+      margin-bottom:20px;
+      text-shadow:1px 1px 5px rgba(0,0,0,0.2);
+    }
+
+    /* LOVE */
+    .love{
+      font-size:35px;
+      margin-bottom:20px;
+      animation:float 3s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-10px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    /* AUDIO */
+    audio{
+      display:none;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- LOVE BACKGROUND -->
+  <div class="background">
+
+    <span style="left:10%; animation-duration:6s;">❤</span>
+    <span style="left:20%; animation-duration:9s;">💕</span>
+    <span style="left:35%; animation-duration:7s;">❤</span>
+    <span style="left:50%; animation-duration:11s;">💖</span>
+    <span style="left:65%; animation-duration:8s;">❤</span>
+    <span style="left:80%; animation-duration:10s;">💕</span>
+    <span style="left:90%; animation-duration:6s;">💖</span>
+
+  </div>
+
+  <!-- CARD -->
+  <div class="card">
+
+    <!-- FOTO -->
+    <img src="sayang.JPG.jpeg" alt="Foto Pacar" class="photo">
+
+    <!-- JUDUL -->
+    <h1>Happy Birthday Beby ❤</h1>
+
+    <!-- PESAN -->
+    <p class="message">
+
+      Selamat ulang tahun untuk orang paling spesial di hidupku 🎉❤
+      <br><br>
+
+      Semoga beby selalu sehat,
+      panjang umur,
+      dimudahkan semua urusannya,
+      dan semua impian beby bisa tercapai.
+
+      <br><br>
+
+      Terima kasih sudah selalu ada buat aku,
+      nemenin aku,
+      dan bikin hari-hariku jadi lebih bahagia.
+
+      <br><br>
+
+      Aku berharap hubungan kita selalu kuat,
+      penuh cinta,
+      dan langgeng sampai tua nanti 💕
+
+      <br><br>
+
+      I Love You So Much Beby ❤
+
+    </p>
+
+    <!-- LOVE -->
+    <div class="love">
+      💖 💕 ❤ 💕 💖
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="music" autoplay loop muted>
+      <source src="selamat.mp3" type="audio/mp3">
+    </audio>
+
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+
+    const music = document.getElementById("music");
+
+    // AUTO PLAY
+    window.addEventListener("load", () => {
+
+      let playPromise = music.play();
+
+      if (playPromise !== undefined) {
+
+        playPromise.then(() => {
+
+          // setelah play hidupkan suara
+          setTimeout(() => {
+            music.muted = false;
+            music.volume = 1.0;
+          }, 1000);
+
+        }).catch(() => {
+
+          // jika browser blokir autoplay
+          document.body.addEventListener("click", () => {
+
+            music.muted = false;
+            music.play();
+
+          }, { once:true });
+
+        });
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
